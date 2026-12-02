@@ -25,3 +25,11 @@ test("handles empty and whitespace-only input", () => {
 
     `, "");
 });
+
+test("supports package imports from CommonJS and ESM", async () => {
+    const cjs = require("@lunizunie/dedent");
+    const esm = await import("@lunizunie/dedent");
+
+    assert.strictEqual(cjs`  commonjs`, "commonjs");
+    assert.strictEqual(esm.default`  esm`, "esm");
+});

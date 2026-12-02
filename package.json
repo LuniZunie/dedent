@@ -15,12 +15,18 @@
     "types": "index.d.ts",
     "exports": {
         ".": {
-            "types": "./index.d.ts",
-            "default": "./index.js"
+            "import": {
+                "types": "./index.d.mts",
+                "default": "./index.mjs"
+            },
+            "require": {
+                "types": "./index.d.cts",
+                "default": "./index.js"
+            }
         },
         "./package.json": "./package.json"
     },
-    "files": [ "index.js", "index.d.ts" ],
+    "files": [ "index.js", "index.mjs", "index.d.ts", "index.d.cts", "index.d.mts" ],
     "sideEffects": false,
     "engines": { "node": ">=12" },
     "publishConfig": { "access": "public" },

@@ -24,6 +24,17 @@ const out = dedent`
 `;
 ```
 
+For ES modules:
+
+```js
+import dedent from "@lunizunie/dedent";
+
+const list = dedent`
+    - one
+    - two
+`;
+```
+
 `out` is:
 
 ```
