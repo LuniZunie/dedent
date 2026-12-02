@@ -1,8 +1,16 @@
 {
     "name": "@lunizunie/dedent",
-    "version": "1.0.0",
-    "description": "Tagged template literal that strips common indentation and aligns multi-line interpolations.",
-    "keywords": [ "dedent", "indent", "template", "tagged-template", "template-literal", "string", "multiline" ],
+    "version": "1.0.1",
+    "description": "Strip common indentation from strings and tagged templates, aligning multi-line interpolations.",
+    "keywords": [
+        "dedent",
+        "indent",
+        "template",
+        "tagged-template",
+        "template-literal",
+        "string",
+        "multiline"
+    ],
     "homepage": "https://github.com/LuniZunie/dedent#readme",
     "bugs": "https://github.com/LuniZunie/dedent/issues",
     "repository": {
@@ -26,10 +34,20 @@
         },
         "./package.json": "./package.json"
     },
-    "files": [ "index.js", "index.mjs", "index.d.ts", "index.d.cts", "index.d.mts" ],
+    "files": [
+        "index.js",
+        "index.mjs",
+        "index.d.ts",
+        "index.d.cts",
+        "index.d.mts"
+    ],
     "sideEffects": false,
-    "engines": { "node": ">=12" },
-    "publishConfig": { "access": "public" },
+    "engines": {
+        "node": ">=12"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
     "scripts": {
         "test": "node --test"
     }

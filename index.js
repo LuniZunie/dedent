@@ -1,4 +1,4 @@
-const isWhitespaceTop = (ch) =>
+const isWhitespace = (ch) =>
     ch === 32 ||
     (ch > 8 && ch < 14) ||
     (
@@ -16,23 +16,26 @@ const isWhitespaceTop = (ch) =>
         )
     );
 module.exports = (function (strs) {
-    const isWhitespace = isWhitespaceTop;
-    let raw = strs[0];
-    for (let i = 1, n = arguments.length; i < n; i++) {
-        const value = arguments[i], str = typeof value === "string" ? value : String(value);
-        if (str.indexOf("\n") < 0) raw += str;
-        else {
-            const tail = raw.slice(raw.lastIndexOf("\n") + 1);
-            let pad = tail;
-            for (let i2 = 0, n2 = tail.length; i2 < n2; i2++) {
-                if (isWhitespace(tail.charCodeAt(i2))) continue;
-                pad = tail.slice(0, i2);
-                for (; i2 < n2; i2++)
-                    pad += isWhitespace(tail.charCodeAt(i2)) ? tail[i2] : " ";
+    let raw;
+    if (typeof strs === "string") raw = strs;
+    else {
+        raw = strs[0];
+        for (let i = 1, n = arguments.length; i < n; i++) {
+            const value = arguments[i], str = typeof value === "string" ? value : String(value);
+            if (str.indexOf("\n") < 0) raw += str;
+            else {
+                const tail = raw.slice(raw.lastIndexOf("\n") + 1);
+                let pad = tail;
+                for (let i2 = 0, n2 = tail.length; i2 < n2; i2++) {
+                    if (isWhitespace(tail.charCodeAt(i2))) continue;
+                    pad = tail.slice(0, i2);
+                    for (; i2 < n2; i2++)
+                        pad += isWhitespace(tail.charCodeAt(i2)) ? tail[i2] : " ";
+                }
+                raw += pad ? str.replaceAll("\n", `\n${pad}`) : str;
             }
-            raw += pad ? str.replaceAll("\n", `\n${pad}`) : str;
+            raw += strs[i];
         }
-        raw += strs[i];
     }
 
     const n = raw.length;

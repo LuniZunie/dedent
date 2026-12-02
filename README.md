@@ -1,6 +1,6 @@
 # @lunizunie/dedent
 
-Tagged template literal that strips common indentation, trims leading/trailing blank lines and trailing whitespace, and re-indents multi-line interpolations to match their position.
+Strip common indentation from a string or tagged template, trim leading/trailing blank lines and trailing whitespace, and re-indent multi-line interpolations to match their position.
 
 ## Install
 
@@ -24,6 +24,22 @@ const out = dedent`
 `;
 ```
 
+`out` is:
+
+```
+items:
+  - one
+  - two
+```
+
+You can also pass a string directly:
+
+```js
+const out = dedent("\n    one\n      two\n");
+```
+
+This returns `"one\n  two"`. Interpolations are aligned only when using a tagged template.
+
 For ES modules:
 
 ```js
@@ -33,14 +49,6 @@ const list = dedent`
     - one
     - two
 `;
-```
-
-`out` is:
-
-```
-items:
-  - one
-  - two
 ```
 
 ## License

@@ -26,10 +26,19 @@ test("handles empty and whitespace-only input", () => {
     `, "");
 });
 
+test("dedents direct string input", () => {
+    assert.strictEqual(dedent("\n    a  \n      b\n\n    c \n"), "a\n  b\n\nc");
+    assert.strictEqual(dedent(""), "");
+    assert.strictEqual(dedent(" \n\t "), "");
+    assert.strictEqual(dedent("  single line  "), "single line");
+});
+
 test("supports package imports from CommonJS and ESM", async () => {
     const cjs = require("@lunizunie/dedent");
     const esm = await import("@lunizunie/dedent");
 
     assert.strictEqual(cjs`  commonjs`, "commonjs");
     assert.strictEqual(esm.default`  esm`, "esm");
+    assert.strictEqual(cjs("\n  commonjs\n    string\n"), "commonjs\n  string");
+    assert.strictEqual(esm.default("\n  esm\n    string\n"), "esm\n  string");
 });
