@@ -1,6 +1,6 @@
 {
     "name": "@lunizunie/dedent",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "Strip common indentation from strings and tagged templates, aligning multi-line interpolations.",
     "keywords": [
         "dedent",
