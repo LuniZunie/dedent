@@ -1,4 +1,4 @@
-const isWhitespace = (ch) => {
+const isWhitespace = (function (ch) {
     return ch === 32 ||
         (ch > 8 && ch < 14) ||
         (
@@ -15,9 +15,9 @@ const isWhitespace = (ch) => {
                 ch === 65_279
             )
         );
-};
+});
 
-module.exports = (function (strs) {
+const dedent = (function (strs) {
     if (strs == null) throw new TypeError("dedent requires a string or template string array");
 
     let raw;
@@ -94,3 +94,6 @@ module.exports = (function (strs) {
 
     return ret;
 });
+
+module.exports = dedent;
+module.exports.default = dedent;
