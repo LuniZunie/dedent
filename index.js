@@ -1,59 +1,79 @@
-const isWhitespace = (ch) =>
-    ch === 32 ||
-    (ch > 8 && ch < 14) ||
-    (
-        ch > 159 &&
+const isWhitespace = (ch) => {
+    return ch === 32 ||
+        (ch > 8 && ch < 14) ||
         (
-            ch === 160 ||
-            ch === 5760 ||
-            (ch > 8191 && ch < 8203) ||
-            ch === 8232 ||
-            ch === 8233 ||
-            ch === 8239 ||
-            ch === 8287 ||
-            ch === 12_288 ||
-            ch === 65_279
-        )
-    );
+            ch > 159 &&
+            (
+                ch === 160 ||
+                ch === 5760 ||
+                (ch > 8191 && ch < 8203) ||
+                ch === 8232 ||
+                ch === 8233 ||
+                ch === 8239 ||
+                ch === 8287 ||
+                ch === 12_288 ||
+                ch === 65_279
+            )
+        );
+};
+
 module.exports = (function (strs) {
+    if (strs == null) throw new TypeError("dedent requires a string or template string array");
+
     let raw;
     if (typeof strs === "string") raw = strs;
-    else {
-        raw = strs[0];
+    else if (Array.isArray(strs)) {
+        if (strs.length === 0) throw new RangeError("template string array cannot be empty");
+
+        raw = String(strs[0]) ?? "";
         for (let i = 1, n = arguments.length; i < n; i++) {
-            const value = arguments[i], str = typeof value === "string" ? value : String(value);
+            const value = arguments[i];
+            const str = typeof value === "string" ? value : String(value ?? "");
+
             if (str.indexOf("\n") < 0) raw += str;
             else {
-                const tail = raw.slice(raw.lastIndexOf("\n") + 1);
+                const lastNewline = raw.lastIndexOf("\n");
+                const tail = raw.slice(lastNewline + 1);
                 let pad = tail;
+
                 for (let i2 = 0, n2 = tail.length; i2 < n2; i2++) {
-                    if (isWhitespace(tail.charCodeAt(i2))) continue;
+                    const code = tail.charCodeAt(i2);
+                    if (isWhitespace(code)) continue;
                     pad = tail.slice(0, i2);
-                    for (; i2 < n2; i2++)
-                        pad += isWhitespace(tail.charCodeAt(i2)) ? tail[i2] : " ";
+                    for (; i2 < n2; i2++) {
+                        const tailCode = tail.charCodeAt(i2);
+                        pad += isWhitespace(tailCode) ? tail[i2] : " ";
+                    }
+                    break;
                 }
+
                 raw += pad ? str.replaceAll("\n", `\n${pad}`) : str;
             }
-            raw += strs[i];
+
+            if (i < strs.length) raw += String(strs[i]) ?? "";
         }
-    }
+    } else throw new TypeError("dedent requires a string or template string array");
 
     const n = raw.length;
+    if (n === 0) return "";
+
     let first = 0;
     while (first < n && isWhitespace(raw.charCodeAt(first))) first++;
     if (first === n) return "";
 
     let last = n - 1;
-    while (isWhitespace(raw.charCodeAt(last))) last--;
+    while (last >= 0 && isWhitespace(raw.charCodeAt(last))) last--;
+    if (last < 0) return "";
 
     const lineStart = raw.lastIndexOf("\n", first) + 1;
     let indent = first - lineStart, i = raw.indexOf("\n", first);
     while (indent && i >= 0 && i < last) {
         let next = i + 1, start = next;
-        for (;; next++) {
+        while (next < n) {
             const ch = raw.charCodeAt(next);
             if (ch === 10) start = next + 1;
             else if (!isWhitespace(ch)) break;
+            next++;
         }
         if (next - start < indent) indent = next - start;
         i = raw.indexOf("\n", next);
