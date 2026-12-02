@@ -96,4 +96,7 @@ const dedent = (function (strs) {
 });
 
 module.exports = dedent;
-module.exports.default = dedent;
+Object.defineProperties(dedent, {
+    __esModule: { value: true },
+    default: { value: dedent, enumerable: true }
+});
